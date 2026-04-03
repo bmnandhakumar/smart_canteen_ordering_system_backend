@@ -1,0 +1,22 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const user_1 = __importDefault(require("../controllers/user"));
+const cart_1 = __importDefault(require("../controllers/cart"));
+const order_1 = __importDefault(require("../controllers/order"));
+const router = (0, express_1.Router)();
+router.post("/get_user_by_email", user_1.default.getUserByEmail);
+router.post("/get_categories", user_1.default.getCategories);
+router.post("/get_items_by_category_id", user_1.default.getItemsByCategoryId);
+router.post("/get_cart_by_id", cart_1.default.getCart);
+router.post("/add_cart_item", cart_1.default.addCartItem);
+router.post("/remove_cart_item", cart_1.default.removeCartItem);
+router.post("/delete_all_cart_items", cart_1.default.deleteAllCartItems);
+router.post("/get_items_by_ids", cart_1.default.getItemsByIds);
+router.post("/place_order", order_1.default.placeOrder);
+router.post("/get_orders", order_1.default.getOrders);
+router.post("/get_order_by_id", order_1.default.getOrderById);
+exports.default = router;
