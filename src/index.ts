@@ -5,6 +5,7 @@ import connectDB from "./services/db";
 import AdminRoutes from "./routes/admin";
 import UserRoutes from "./routes/user";
 import DepartmentRoutes from "./routes/department";
+import CrowdRoutes from "./routes/crowd";
 
 dotenv.config();
 
@@ -17,6 +18,7 @@ connectDB();
 app.use("/user",UserRoutes);
 app.use("/admin", AdminRoutes);
 app.use("/department", DepartmentRoutes);
+app.use("/crowd", CrowdRoutes);
 
 
 const PORT = process.env.PORT || 3000;  
